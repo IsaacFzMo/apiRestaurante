@@ -1,3 +1,10 @@
+CREATE TABLE api_users (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    password TEXT NOT NULL,
+    creation_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 create table categorias (
 	id_categorias serial primary key,
 	nombre varchar(100) not null
