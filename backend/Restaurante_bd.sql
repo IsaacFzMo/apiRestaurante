@@ -46,10 +46,11 @@ create table detalle_pedido (
 );
 
 -- CATEGORIAS
-insert into categorias (nombre) values ('Electrónica');
-insert into categorias (nombre) values ('Ropa');
-insert into categorias (nombre) values ('Hogar');
-insert into categorias (nombre) values ('Deportes');
+INSERT INTO categorias (nombre) VALUES 
+('Hamburguesas'),
+('Pizzas'),
+('Bebidas'),
+('Postres');
 
 -- CLIENTES
 insert into clientes (nombre, apellidos, direccion) values ('Juan', 'Perez Lopez', 'San José');
@@ -58,10 +59,12 @@ insert into clientes (nombre, apellidos, direccion) values ('Carlos', 'Ramirez S
 insert into clientes (nombre, apellidos, direccion) values ('Ana', 'Fernandez Mora', 'Cartago');
 
 -- PRODUCTOS
-insert into productos (nombre, precio, cantidad, id_categorias) values ('Laptop', 750.50, 10, 1);
-insert into productos (nombre, precio, cantidad, id_categorias) values ('Camiseta', 15.99, 50, 2);
-insert into productos (nombre, precio, cantidad, id_categorias) values ('Silla', 45.00, 20, 3);
-insert into productos (nombre, precio, cantidad, id_categorias) values ('Balón', 25.75, 30, 4);
+INSERT INTO productos (nombre, precio, cantidad, id_categorias)
+VALUES
+('Hamburguesa Clásica', 4500, 20, 5),
+('Pizza Pepperoni', 6500, 15, 6),
+('Coca Cola', 1200, 50, 7),
+('Cheesecake', 3000, 10, 8);
 
 -- PEDIDOS
 insert into pedidos (fecha, id_clientes) values ('2026-03-01', 1);
@@ -70,16 +73,18 @@ insert into pedidos (fecha, id_clientes) values ('2026-03-03', 3);
 insert into pedidos (fecha, id_clientes) values ('2026-03-04', 4);
 
 -- DETALLE_PEDIDO
-insert into detalle_pedido (id_pedidos, id_productos) values (1, 1);
-insert into detalle_pedido (id_pedidos, id_productos) values (2, 2);
-insert into detalle_pedido (id_pedidos, id_productos) values (3, 3);
-insert into detalle_pedido (id_pedidos, id_productos) values (4, 4);
+INSERT INTO detalle_pedido (id_pedidos, id_productos)
+VALUES
+(1,13),
+(2,14),
+(3,15),
+(4,16);
 
 select * from clientes;
-select * from productos;
+Select * from productos;
 select * from pedidos;
-select * from detalle_pedido;
-select * from categorias;
+Select * from detalle_pedido;
+Select * from categorias;
 SELECT 
     dp.id_detallepedido,
     p.fecha,

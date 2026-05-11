@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login Restaurante</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../Estilos/styles.css">
+
+</head>
+
+<body>
+
+    <div class="container d-flex justify-content-center align-items-center vh-100">
+
+        <div class="card shadow p-4" style="width: 400px;">
+
+            <h2 class="text-center mb-4">
+                 Login Restaurante
+            </h2>
+
+            <input 
+                type="email"
+                id="email"
+                class="form-control mb-3"
+                placeholder="Correo electrónico"
+            >
+
+            <input 
+                type="password"
+                id="password"
+                class="form-control mb-3"
+                placeholder="Contraseña"
+            >
+
+            <button 
+                class="btn btn-dark w-100"
+                onclick="login()"
+            >
+                Iniciar Sesión
+            </button>
+
+            <p class="text-center mt-3">
+
+                ¿No tienes cuenta?
+
+                <a href="register.html">
+                    Registrarse
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="../Funciones/login.js"></script>
+
+</body>
+
+</html>
