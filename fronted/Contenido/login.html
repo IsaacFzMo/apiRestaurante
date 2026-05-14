@@ -25,26 +25,28 @@
                  Login Restaurante
             </h2>
 
-            <input 
-                type="email"
-                id="email"
-                class="form-control mb-3"
-                placeholder="Correo electrónico"
-            >
+           <form id="loginForm">
+                <input 
+                    type="email"
+                    id="email"
+                    class="form-control mb-3"
+                    placeholder="Correo electrónico"
+                    required
+                >
 
-            <input 
-                type="password"
-                id="password"
-                class="form-control mb-3"
-                placeholder="Contraseña"
-            >
+                <input 
+                    type="password"
+                    id="password"
+                    class="form-control mb-3"
+                    placeholder="Contraseña"
+                    required
+                >
 
-            <button 
-                class="btn btn-dark w-100"
-                onclick="login()"
-            >
-                Iniciar Sesión
-            </button>
+                <button class="btn btn-dark w-100" type="submit">
+                    Iniciar Sesión
+                </button>
+
+            </form>
 
             <p class="text-center mt-3">
 

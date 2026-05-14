@@ -1,11 +1,23 @@
-async function register() {
+const API_URL = 'http://localhost:3000';
+
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+
+    e.preventDefault();
 
     const email = document.getElementById('email').value;
     const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+
+    if(password !== confirmPassword){
+
+        alert('Las contraseñas no coinciden');
+
+        return;
+    }
 
     try {
 
-        const response = await fetch('http://localhost:3000/auth/registro', {
+        const response = await fetch(API_URL + '/auth/registro', {
 
             method: 'POST',
 
@@ -28,18 +40,18 @@ async function register() {
 
             window.location.href = 'login.html';
 
-        }else{
+        } else {
 
-            alert(data.error);
+            alert(data.error || 'Error al registrarse');
 
         }
 
     } catch (error) {
 
-        console.log(error);
+        console.error(error);
 
-        alert('Error al registrarse');
+        alert('Error de conexión con el servidor');
 
     }
 
-}
+});

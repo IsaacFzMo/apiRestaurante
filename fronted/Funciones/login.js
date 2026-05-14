@@ -1,15 +1,19 @@
-console.log("login.js conectado");
+const API_URL = 'http://localhost:3000';
 
-async function login() {
+if(localStorage.getItem('token')){
+    window.location.href = 'productos.html';
+}
 
-    console.log("Botón funcionando");
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+
+    e.preventDefault();
 
     const email = document.getElementById('email').value;
     const password = document.getElementById('password').value;
 
     try {
 
-        const response = await fetch('http://localhost:3000/auth/login', {
+        const response = await fetch(API_URL + '/auth/login', {
 
             method: 'POST',
 
@@ -34,18 +38,22 @@ async function login() {
 
             window.location.href = 'productos.html';
 
-        }else{
+        } else if(response.status === 401){
 
-            alert(data.error);
+            alert('Credenciales incorrectas');
+
+        } else {
+
+            alert(data.error || 'Error al iniciar sesión');
 
         }
 
     } catch (error) {
 
-        console.log(error);
+        console.error(error);
 
-        alert('Error al iniciar sesión');
+        alert('Error de conexión con el servidor');
 
     }
 
-}
+});

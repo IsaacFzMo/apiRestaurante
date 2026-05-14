@@ -1,71 +1,85 @@
+const API_URL = 'http://localhost:3000';
+
 const tabla = document.getElementById('tablaProductos');
 const selectCategoria = document.getElementById('categoria');
 
 const token = localStorage.getItem('token');
-console.log(token);
+
+if (!token) {
+    window.location.href = 'login.html';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    cargarProductos();
+    cargarCategorias();
+});
 
 async function cargarProductos() {
 
-    const response = await fetch('http://localhost:3000/productos');
+    try {
 
-    const data = await response.json();
+        const response = await fetch(API_URL + '/productos');
 
-    tabla.innerHTML = '';
+        const data = await response.json();
 
-    data.forEach(producto => {
+        tabla.innerHTML = '';
 
-        tabla.innerHTML += `
-        
-            <tr>
+        data.forEach(producto => {
 
-                <td>${producto.id_productos}</td>
+            tabla.innerHTML += `
+                <tr>
+                    <td>${producto.id_productos}</td>
+                    <td>${producto.nombre}</td>
+                    <td>₡${producto.precio}</td>
+                    <td>${producto.cantidad}</td>
+                    <td>
+                        <button 
+                            class="btn btn-danger btn-sm"
+                            onclick="eliminarProducto(${producto.id_productos})"
+                        >
+                            Eliminar
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
 
-                <td>${producto.nombre}</td>
+    } catch (error) {
 
-                <td>₡${producto.precio}</td>
+        console.error(error);
 
-                <td>${producto.cantidad}</td>
-
-                <td>
-
-                    <button 
-                        class="btn btn-danger btn-sm"
-                        onclick="eliminarProducto(${producto.id_productos})"
-                    >
-                        Eliminar
-                    </button>
-
-                </td>
-
-            </tr>
-
-        `;
-
-    });
-
+    }
 }
 
-cargarProductos();
 async function cargarCategorias() {
 
-    const response = await fetch('http://localhost:3000/categorias');
+    try {
 
-    const data = await response.json();
+        const response = await fetch(API_URL + '/categorias');
 
-    data.forEach(categoria => {
+        const data = await response.json();
 
-        selectCategoria.innerHTML += `
-        
-            <option value="${categoria.id_categorias}">
-                ${categoria.nombre}
+        selectCategoria.innerHTML = `
+            <option value="">
+                Seleccione una categoría
             </option>
-
         `;
 
-    });
+        data.forEach(categoria => {
 
+            selectCategoria.innerHTML += `
+                <option value="${categoria.id_categorias}">
+                    ${categoria.nombre}
+                </option>
+            `;
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+    }
 }
-cargarCategorias();
 
 async function crearProducto() {
 
@@ -74,71 +88,102 @@ async function crearProducto() {
     const cantidad = document.getElementById('cantidad').value;
     const categoria = document.getElementById('categoria').value;
 
+    if (!nombre || !precio || !cantidad || !categoria) {
+        alert('Complete todos los campos');
+        return;
+    }
+
     try {
 
-        const response = await fetch('http://localhost:3000/productos', {
+        const response = await fetch(API_URL + '/productos', {
 
             method: 'POST',
 
             headers: {
-
                 'Content-Type': 'application/json',
-
-                'Authorization': `Bearer ${token}`
-
+                'Authorization': 'Bearer ' + token
             },
 
             body: JSON.stringify({
-
                 nombre,
                 precio,
                 cantidad,
                 id_categorias: categoria
-
             })
 
         });
 
         const data = await response.json();
 
-        alert(data.mensaje);
+        if (response.ok) {
 
-        cargarProductos();
+            alert(data.mensaje);
+
+            cargarProductos();
+
+        } else if (response.status === 401) {
+
+            alert('Tu sesión ha expirado');
+
+            logout();
+
+        } else {
+
+            alert(data.error);
+
+        }
 
     } catch (error) {
 
-        console.log(error);
+        console.error(error);
 
     }
-
 }
 
 async function eliminarProducto(id) {
 
     try {
 
-        const response = await fetch(`http://localhost:3000/productos/${id}`, {
+        const response = await fetch(API_URL + '/productos/' + id, {
 
             method: 'DELETE',
 
             headers: {
-
-                'Authorization': `Bearer ${token}`
-
+                'Authorization': 'Bearer ' + token
             }
 
         });
 
         const data = await response.json();
 
-        alert(data.mensaje);
+        if (response.ok) {
 
-        cargarProductos();
+            alert(data.mensaje);
+
+            cargarProductos();
+
+        } else if (response.status === 401) {
+
+            alert('Tu sesión ha expirado');
+
+            logout();
+
+        } else {
+
+            alert(data.error);
+
+        }
 
     } catch (error) {
 
-        console.log(error);
+        console.error(error);
 
     }
+}
 
+function logout() {
+
+    localStorage.removeItem('token');
+
+    window.location.href = 'login.html';
 }
